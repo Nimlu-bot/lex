@@ -78,19 +78,18 @@ export function VerifyEmailForm() {
             <View className="gap-1.5">
               <Label htmlFor="code">Verification code</Label>
               <Input
-                id="code"
                 autoCapitalize="none"
-                onChangeText={setCode}
-                returnKeyType="send"
-                keyboardType="numeric"
                 autoComplete="sms-otp"
-                textContentType="oneTimeCode"
+                keyboardType="numeric"
+                onChangeText={setCode}
                 onSubmitEditing={onSubmit}
+                returnKeyType="send"
+                textContentType="oneTimeCode"
               />
               {!error ? null : (
                 <Text className="text-sm font-medium text-destructive">{error}</Text>
               )}
-              <Button variant="link" size="sm" disabled={countdown > 0} onPress={onResendCode}>
+              <Button disabled={countdown > 0} onPress={onResendCode} size="sm" variant="link">
                 <Text className="text-center text-xs">
                   Didn&apos;t receive the code? Resend{' '}
                   {countdown > 0 ? (
@@ -105,7 +104,7 @@ export function VerifyEmailForm() {
               <Button className="w-full" onPress={onSubmit}>
                 <Text>Continue</Text>
               </Button>
-              <Button variant="link" className="mx-auto" onPress={router.back}>
+              <Button className="mx-auto" onPress={router.back} variant="link">
                 <Text>Cancel</Text>
               </Button>
             </View>

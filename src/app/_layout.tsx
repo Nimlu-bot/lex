@@ -1,6 +1,5 @@
 import '../../global.css';
 
-import { NAV_THEME } from '@/lib/ui/theme';
 import { ClerkProvider, useAuth } from '@clerk/clerk-expo';
 import { tokenCache } from '@clerk/clerk-expo/token-cache';
 import { ThemeProvider } from '@react-navigation/native';
@@ -10,6 +9,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
+import { NAV_THEME } from '@/lib/ui/theme';
 
 export {
   // Catch any errors thrown by the Layout component.

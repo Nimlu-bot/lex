@@ -1,13 +1,12 @@
 import { Button } from 'BASE_UI/button';
 import { Icon } from 'BASE_UI/icon';
 import { Text } from 'BASE_UI/text';
-import { UserMenu } from '@/common/components/user-menu';
 import { useUser } from '@clerk/clerk-expo';
 import { Link, Stack } from 'expo-router';
-import { MoonStarIcon, XIcon, SunIcon } from 'lucide-react-native';
+import { MoonStarIcon, SunIcon, XIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
-import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
+import { UserMenu } from '@/common/components/user-menu';
 
 const LOGO = {
   light: require('ASSETS/images/react-native-reusables-light.png'),
@@ -43,15 +42,15 @@ export default function Screen() {
       <View className="flex-1 items-center justify-center gap-8 p-4">
         <View className="flex-row items-center justify-center gap-3.5">
           <Image
-            source={CLERK_LOGO[colorScheme ?? 'light']}
             resizeMode="contain"
+            source={CLERK_LOGO[colorScheme ?? 'light']}
             style={LOGO_STYLE}
           />
           <Icon as={XIcon} className="mr-1 size-5" />
-          <Image source={LOGO[colorScheme ?? 'light']} style={LOGO_STYLE} resizeMode="contain" />
+          <Image resizeMode="contain" source={LOGO[colorScheme ?? 'light']} style={LOGO_STYLE} />
         </View>
         <View className="max-w-sm gap-2 px-4">
-          <Text variant="h1" className="text-3xl font-medium">
+          <Text className="text-3xl font-medium" variant="h1">
             Make it yours{user?.firstName ? `, ${user.firstName}` : ''}.
           </Text>
           <Text className="ios:text-foreground text-center font-mono text-sm text-muted-foreground">
@@ -59,7 +58,7 @@ export default function Screen() {
           </Text>
         </View>
         <View className="gap-2">
-          <Link href="https://go.clerk.com/8e6CCee" asChild>
+          <Link asChild href="https://go.clerk.com/8e6CCee">
             <Button size="sm">
               <Text>Explore Clerk Docs</Text>
             </Button>
@@ -79,7 +78,7 @@ function ThemeToggle() {
   const { colorScheme, toggleColorScheme } = useColorScheme();
 
   return (
-    <Button onPress={toggleColorScheme} size="icon" variant="ghost" className="rounded-full">
+    <Button className="rounded-full" onPress={toggleColorScheme} size="icon" variant="ghost">
       <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-6" />
     </Button>
   );

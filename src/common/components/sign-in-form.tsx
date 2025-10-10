@@ -1,4 +1,3 @@
-import { SocialConnections } from '@/common/components/social-connections';
 import { Button } from 'BASE_UI/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'BASE_UI/card';
 import { Input } from 'BASE_UI/input';
@@ -6,9 +5,10 @@ import { Label } from 'BASE_UI/label';
 import { Separator } from 'BASE_UI/separator';
 import { Text } from 'BASE_UI/text';
 import { useSignIn } from '@clerk/clerk-expo';
-import { Link, router } from 'expo-router';
+import { Link } from 'expo-router';
 import * as React from 'react';
 import { type TextInput, View } from 'react-native';
+import { SocialConnections } from '@/common/components/social-connections';
 
 export function SignInForm() {
   const { signIn, setActive, isLoaded } = useSignIn();
@@ -69,13 +69,12 @@ export function SignInForm() {
             <View className="gap-1.5">
               <Label htmlFor="email">Email</Label>
               <Input
-                id="email"
-                placeholder="m@example.com"
-                keyboardType="email-address"
-                autoComplete="email"
                 autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
                 onChangeText={setEmail}
                 onSubmitEditing={onEmailSubmitEditing}
+                placeholder="m@example.com"
                 returnKeyType="next"
                 submitBehavior="submit"
               />
@@ -88,20 +87,20 @@ export function SignInForm() {
                 <Label htmlFor="password">Password</Label>
                 <Link asChild href={`/(auth)/forgot-password?email=${email}`}>
                   <Button
-                    variant="link"
+                    className="ml-auto h-4 px-1 py-0 web:h-fit sm:h-4"
                     size="sm"
-                    className="ml-auto h-4 px-1 py-0 web:h-fit sm:h-4">
+                    variant="link"
+                  >
                     <Text className="font-normal leading-4">Forgot your password?</Text>
                   </Button>
                 </Link>
               </View>
               <Input
-                ref={passwordInputRef}
-                id="password"
-                secureTextEntry
                 onChangeText={setPassword}
-                returnKeyType="send"
                 onSubmitEditing={onSubmit}
+                ref={passwordInputRef}
+                returnKeyType="send"
+                secureTextEntry
               />
               {error.password ? (
                 <Text className="text-sm font-medium text-destructive">{error.password}</Text>
@@ -113,7 +112,7 @@ export function SignInForm() {
           </View>
           <Text className="text-center text-sm">
             Don&apos;t have an account?{' '}
-            <Link href="/(auth)/sign-up" className="text-sm underline underline-offset-4">
+            <Link className="text-sm underline underline-offset-4" href="/(auth)/sign-up">
               Sign up
             </Link>
           </Text>

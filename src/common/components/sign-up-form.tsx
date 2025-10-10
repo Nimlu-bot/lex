@@ -1,4 +1,3 @@
-import { SocialConnections } from '@/common/components/social-connections';
 import { Button } from 'BASE_UI/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from 'BASE_UI/card';
 import { Input } from 'BASE_UI/input';
@@ -8,7 +7,8 @@ import { Text } from 'BASE_UI/text';
 import { useSignUp } from '@clerk/clerk-expo';
 import { Link, router } from 'expo-router';
 import * as React from 'react';
-import { TextInput, View } from 'react-native';
+import { type TextInput, View } from 'react-native';
+import { SocialConnections } from '@/common/components/social-connections';
 
 export function SignUpForm() {
   const { signUp, isLoaded } = useSignUp();
@@ -62,13 +62,12 @@ export function SignUpForm() {
             <View className="gap-1.5">
               <Label htmlFor="email">Email</Label>
               <Input
-                id="email"
-                placeholder="m@example.com"
-                keyboardType="email-address"
-                autoComplete="email"
                 autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
                 onChangeText={setEmail}
                 onSubmitEditing={onEmailSubmitEditing}
+                placeholder="m@example.com"
                 returnKeyType="next"
                 submitBehavior="submit"
               />
@@ -81,12 +80,11 @@ export function SignUpForm() {
                 <Label htmlFor="password">Password</Label>
               </View>
               <Input
-                ref={passwordInputRef}
-                id="password"
-                secureTextEntry
                 onChangeText={setPassword}
-                returnKeyType="send"
                 onSubmitEditing={onSubmit}
+                ref={passwordInputRef}
+                returnKeyType="send"
+                secureTextEntry
               />
               {error.password ? (
                 <Text className="text-sm font-medium text-destructive">{error.password}</Text>
@@ -98,7 +96,7 @@ export function SignUpForm() {
           </View>
           <Text className="text-center text-sm">
             Already have an account?{' '}
-            <Link href="/(auth)/sign-in" dismissTo className="text-sm underline underline-offset-4">
+            <Link className="text-sm underline underline-offset-4" dismissTo href="/(auth)/sign-in">
               Sign in
             </Link>
           </Text>

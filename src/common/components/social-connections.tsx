@@ -1,12 +1,11 @@
 import { Button } from 'BASE_UI/button';
-import { cn } from '@/lib/ui/utils';
-import { useSSO, type StartSSOFlowParams } from '@clerk/clerk-expo';
+import { type StartSSOFlowParams, useSSO } from '@clerk/clerk-expo';
 import * as AuthSession from 'expo-auth-session';
-import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
-import { Image, Platform, View, type ImageSourcePropType } from 'react-native';
+import { Image, type ImageSourcePropType, Platform, View } from 'react-native';
+import { cn } from '@/lib/ui/utils';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -46,7 +45,7 @@ export function SocialConnections() {
     return async () => {
       try {
         // Start the authentication process by calling `startSSOFlow()`
-        const { createdSessionId, setActive, signIn } = await startSSOFlow({
+        const { createdSessionId, setActive } = await startSSOFlow({
           strategy,
           // For web, defaults to current path
           // For native, you must pass a scheme, like AuthSession.makeRedirectUri({ scheme, path })
@@ -77,17 +76,18 @@ export function SocialConnections() {
       {SOCIAL_CONNECTION_STRATEGIES.map((strategy) => {
         return (
           <Button
-            key={strategy.type}
-            variant="outline"
-            size="sm"
             className="sm:flex-1"
-            onPress={onSocialLoginPress(strategy.type)}>
+            key={strategy.type}
+            onPress={onSocialLoginPress(strategy.type)}
+            size="sm"
+            variant="outline"
+          >
             <Image
               className={cn('size-4', strategy.useTint && Platform.select({ web: 'dark:invert' }))}
+              source={strategy.source}
               tintColor={Platform.select({
                 native: strategy.useTint ? (colorScheme === 'dark' ? 'white' : 'black') : undefined,
               })}
-              source={strategy.source}
             />
           </Button>
         );

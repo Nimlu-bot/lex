@@ -55,14 +55,13 @@ export function ForgotPasswordForm() {
             <View className="gap-1.5">
               <Label htmlFor="email">Email</Label>
               <Input
-                id="email"
-                defaultValue={email}
-                placeholder="m@example.com"
-                keyboardType="email-address"
-                autoComplete="email"
                 autoCapitalize="none"
+                autoComplete="email"
+                defaultValue={email}
+                keyboardType="email-address"
                 onChangeText={setEmail}
                 onSubmitEditing={onSubmit}
+                placeholder="m@example.com"
                 returnKeyType="send"
               />
               {error.email ? (

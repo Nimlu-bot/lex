@@ -4,9 +4,8 @@ import { Input } from 'BASE_UI/input';
 import { Label } from 'BASE_UI/label';
 import { Text } from 'BASE_UI/text';
 import { useSignIn } from '@clerk/clerk-expo';
-import { router } from 'expo-router';
 import * as React from 'react';
-import { TextInput, View } from 'react-native';
+import { type TextInput, View } from 'react-native';
 
 export function ResetPasswordForm() {
   const { signIn, setActive, isLoaded } = useSignIn();
@@ -64,12 +63,11 @@ export function ResetPasswordForm() {
                 <Label htmlFor="password">New password</Label>
               </View>
               <Input
-                id="password"
-                secureTextEntry
                 onChangeText={setPassword}
-                returnKeyType="next"
-                submitBehavior="submit"
                 onSubmitEditing={onPasswordSubmitEditing}
+                returnKeyType="next"
+                secureTextEntry
+                submitBehavior="submit"
               />
               {error.password ? (
                 <Text className="text-sm font-medium text-destructive">{error.password}</Text>
@@ -78,14 +76,13 @@ export function ResetPasswordForm() {
             <View className="gap-1.5">
               <Label htmlFor="code">Verification code</Label>
               <Input
-                id="code"
                 autoCapitalize="none"
-                onChangeText={setCode}
-                returnKeyType="send"
-                keyboardType="numeric"
                 autoComplete="sms-otp"
-                textContentType="oneTimeCode"
+                keyboardType="numeric"
+                onChangeText={setCode}
                 onSubmitEditing={onSubmit}
+                returnKeyType="send"
+                textContentType="oneTimeCode"
               />
               {error.code ? (
                 <Text className="text-sm font-medium text-destructive">{error.code}</Text>

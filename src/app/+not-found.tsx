@@ -1,6 +1,6 @@
+import { Text } from 'BASE_UI/text';
 import { Link, Stack } from 'expo-router';
 import { View } from 'react-native';
-import { Text } from 'BASE_UI/text';
 
 export default function NotFoundScreen() {
   return (

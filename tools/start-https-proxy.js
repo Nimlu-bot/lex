@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const { spawn } = require('child_process');
-const { platform } = require('os');
+const { spawn } = require('node:child_process');
+const { platform } = require('node:os');
 
 console.log('Starting HTTPS proxy...');
 

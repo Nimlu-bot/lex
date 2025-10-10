@@ -22,11 +22,11 @@ export function UserMenu() {
   return (
     <Popover>
       <PopoverTrigger asChild ref={popoverTriggerRef}>
-        <Button variant="ghost" size="icon" className="size-8 rounded-full">
+        <Button className="size-8 rounded-full" size="icon" variant="ghost">
           <UserAvatar />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" side="bottom" className="w-80 p-0">
+      <PopoverContent align="end" className="w-80 p-0" side="bottom">
         <View className="gap-3 border-b border-border p-3">
           <View className="flex-row items-center gap-3">
             <UserAvatar className="size-10" />
@@ -43,27 +43,29 @@ export function UserMenu() {
           </View>
           <View className="flex-row flex-wrap gap-3 py-0.5">
             <Button
-              variant="outline"
-              size="sm"
               onPress={() => {
                 // TODO: Navigate to account settings screen
-              }}>
+              }}
+              size="sm"
+              variant="outline"
+            >
               <Icon as={SettingsIcon} className="size-4" />
               <Text>Manage Account</Text>
             </Button>
-            <Button variant="outline" size="sm" className="flex-1" onPress={onSignOut}>
+            <Button className="flex-1" onPress={onSignOut} size="sm" variant="outline">
               <Icon as={LogOutIcon} className="size-4" />
               <Text>Sign Out</Text>
             </Button>
           </View>
         </View>
         <Button
-          variant="ghost"
-          size="lg"
           className="h-16 justify-start gap-3 rounded-none rounded-b-md px-3 sm:h-14"
           onPress={() => {
             // TODO: Navigate to add account screen
-          }}>
+          }}
+          size="lg"
+          variant="ghost"
+        >
           <View className="size-10 items-center justify-center">
             <View className="size-7 items-center justify-center rounded-full border border-dashed border-border bg-muted/50">
               <Icon as={PlusIcon} className="size-5" />
