@@ -9,6 +9,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
+import { ThemeHydrator } from '@/common/components/ThemeHydrator';
 import { NAV_THEME } from '@/lib/ui/theme';
 
 export {
@@ -18,15 +19,16 @@ export {
 
 export default function RootLayout() {
   const { colorScheme } = useColorScheme();
-console.log('colorScheme', colorScheme);
   return (
-    <ClerkProvider tokenCache={tokenCache}>
-      <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
-        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-        <Routes />
-        <PortalHost />
-      </ThemeProvider>
-    </ClerkProvider>
+    <ThemeHydrator>
+      <ClerkProvider tokenCache={tokenCache}>
+        <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
+          <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+          <Routes />
+          <PortalHost />
+        </ThemeProvider>
+      </ClerkProvider>
+    </ThemeHydrator>
   );
 }
 

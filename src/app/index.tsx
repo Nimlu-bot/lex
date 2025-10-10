@@ -3,12 +3,13 @@ import { Icon } from 'BASE_UI/icon';
 import { Text } from 'BASE_UI/text';
 import { useUser } from '@clerk/clerk-expo';
 import { Link, Stack } from 'expo-router';
-import { MoonStarIcon, SunIcon, XIcon } from 'lucide-react-native';
+import { XIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
 import { useTranslation } from 'react-i18next';
 import { Image, type ImageStyle, View } from 'react-native';
 import { UserMenu } from '@/common/components/user-menu';
-import { useSelectedLanguage } from '@/i18n';
+import { LanguageToggle } from '@/pages/settings/components/LanguageToggle';
+import { ThemeToggle } from '@/pages/settings/components/ThemeToggle';
 
 const LOGO = {
   light: require('ASSETS/images/react-native-reusables-light.png'),
@@ -72,35 +73,5 @@ export default function Screen() {
         </View>
       </View>
     </>
-  );
-}
-
-const THEME_ICONS = {
-  light: SunIcon,
-  dark: MoonStarIcon,
-};
-
-function ThemeToggle() {
-  const { colorScheme, toggleColorScheme } = useColorScheme();
-
-  return (
-    <Button className="rounded-full" onPress={toggleColorScheme} size="icon" variant="ghost">
-      <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-6" />
-    </Button>
-  );
-}
-
-function LanguageToggle() {
-  const { language, setLanguage } = useSelectedLanguage();
-
-  return (
-    <Button
-      className="rounded-full"
-      onPress={() => setLanguage(language === 'en' ? 'ru' : 'en')}
-      size="icon"
-      variant="ghost"
-    >
-      <Text className="size-6">{language === 'en' ? 'RU' : 'EN'}</Text>
-    </Button>
   );
 }
