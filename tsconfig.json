@@ -4,7 +4,10 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["*"]
+      "@/*": ["src/*"],
+      "ASSETS/*": ["assets/*"],
+      "UI/*": ["src/lib/ui/*"],
+      "BASE_UI/*": ["src/lib/ui/primitives/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts", "nativewind-env.d.ts"]
