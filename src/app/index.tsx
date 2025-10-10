@@ -5,8 +5,10 @@ import { useUser } from '@clerk/clerk-expo';
 import { Link, Stack } from 'expo-router';
 import { MoonStarIcon, SunIcon, XIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
+import { useTranslation } from 'react-i18next';
 import { Image, type ImageStyle, View } from 'react-native';
 import { UserMenu } from '@/common/components/user-menu';
+import { useSelectedLanguage } from '@/i18n';
 
 const LOGO = {
   light: require('ASSETS/images/react-native-reusables-light.png'),
@@ -27,7 +29,10 @@ const SCREEN_OPTIONS = {
   header: () => (
     <View className="top-safe absolute left-0 right-0 flex-row justify-between px-4 py-2 web:mx-2">
       <ThemeToggle />
-      <UserMenu />
+      <View className="flex-row items-center gap-2">
+        <LanguageToggle />
+        <UserMenu />
+      </View>
     </View>
   ),
 };
@@ -35,6 +40,7 @@ const SCREEN_OPTIONS = {
 export default function Screen() {
   const { colorScheme } = useColorScheme();
   const { user } = useUser();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -54,7 +60,7 @@ export default function Screen() {
             Make it yours{user?.firstName ? `, ${user.firstName}` : ''}.
           </Text>
           <Text className="ios:text-foreground text-center font-mono text-sm text-muted-foreground">
-            Update the screens and components to match your design and logic.
+            {t('welcome')}
           </Text>
         </View>
         <View className="gap-2">
@@ -80,6 +86,21 @@ function ThemeToggle() {
   return (
     <Button className="rounded-full" onPress={toggleColorScheme} size="icon" variant="ghost">
       <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-6" />
+    </Button>
+  );
+}
+
+function LanguageToggle() {
+  const { language, setLanguage } = useSelectedLanguage();
+
+  return (
+    <Button
+      className="rounded-full"
+      onPress={() => setLanguage(language === 'en' ? 'ru' : 'en')}
+      size="icon"
+      variant="ghost"
+    >
+      <Text className="size-6">{language === 'en' ? 'RU' : 'EN'}</Text>
     </Button>
   );
 }

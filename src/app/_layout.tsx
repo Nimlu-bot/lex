@@ -18,7 +18,7 @@ export {
 
 export default function RootLayout() {
   const { colorScheme } = useColorScheme();
-
+console.log('colorScheme', colorScheme);
   return (
     <ClerkProvider tokenCache={tokenCache}>
       <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
