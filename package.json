@@ -7,7 +7,9 @@
     "android": "expo start -c --android",
     "ios": "expo start -c --ios",
     "web": "expo start -c --web",
-    "clean": "rm -rf .expo node_modules"
+    "clean": "rm -rf .expo node_modules",
+    "https-proxy": "node tools/start-https-proxy.js",
+    "web:https": "concurrently \"npm run web\" \"npm run https-proxy\""
   },
   "dependencies": {
     "@clerk/clerk-expo": "^2.14.14",
@@ -46,6 +48,8 @@
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@types/react": "~19.0.14",
+    "concurrently": "^9.2.1",
+    "local-ssl-proxy": "^2.0.5",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "typescript": "~5.8.3"

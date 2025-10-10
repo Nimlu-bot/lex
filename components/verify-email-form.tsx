@@ -37,7 +37,7 @@ export function VerifyEmailForm() {
       // TODO: Handle other statuses
       // If the status is not complete, check why. User may need to
       // complete further steps.
-      console.error(JSON.stringify(signUpAttempt, null, 2));
+      console.error(JSON.stringify(signUpAttempt.status, null, 2));
     } catch (err) {
       // See https://go.clerk.com/mRUDrIe for more info on error handling
       if (err instanceof Error) {
