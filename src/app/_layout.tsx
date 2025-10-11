@@ -49,17 +49,17 @@ function Routes() {
 
   return (
     <Stack>
+      {/* Screens only shown when the user IS signed in */}
+      <Stack.Protected guard={isSignedIn}>
+        <Stack.Screen name="(app)" options={DEFAULT_APP_SCREEN_OPTIONS} />
+      </Stack.Protected>
+
       {/* Screens only shown when the user is NOT signed in */}
       <Stack.Protected guard={!isSignedIn}>
         <Stack.Screen name="(auth)/sign-in" options={SIGN_IN_SCREEN_OPTIONS} />
         <Stack.Screen name="(auth)/sign-up" options={SIGN_UP_SCREEN_OPTIONS} />
         <Stack.Screen name="(auth)/reset-password" options={DEFAULT_AUTH_SCREEN_OPTIONS} />
         <Stack.Screen name="(auth)/forgot-password" options={DEFAULT_AUTH_SCREEN_OPTIONS} />
-      </Stack.Protected>
-
-      {/* Screens only shown when the user IS signed in */}
-      <Stack.Protected guard={isSignedIn}>
-        <Stack.Screen name="index" />
       </Stack.Protected>
 
       {/* Screens outside the guards are accessible to everyone (e.g. not found) */}
@@ -80,6 +80,12 @@ const SIGN_UP_SCREEN_OPTIONS = {
 } as const;
 
 const DEFAULT_AUTH_SCREEN_OPTIONS = {
+  title: '',
+  headerShadowVisible: false,
+  headerTransparent: true,
+};
+
+const DEFAULT_APP_SCREEN_OPTIONS = {
   title: '',
   headerShadowVisible: false,
   headerTransparent: true,
