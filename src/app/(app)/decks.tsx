@@ -1,10 +1,10 @@
-import { Text } from 'BASE_UI/text';
 import { View } from 'react-native';
+import { Decks } from '@/pages/decks/Decks';
 
 export default function DecksPage() {
   return (
-    <View>
-      <Text>Decks Page</Text>
+    <View className="flex-1 pt-11">
+      <Decks />
     </View>
   );
 }

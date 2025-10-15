@@ -75,24 +75,19 @@ export function DatabaseProvider({ children }: { children: React.ReactNode }) {
 /**
  * Hook to access the database repository
  * Must be used within a DatabaseProvider
- * Throws if not initialized or if there's an error
+ * Returns repository (null if not initialized), loading state, and any errors
  */
-export function useRepository(): DatabaseRepository {
+export function useDatabase() {
   const context = useContext(DatabaseContext);
 
   if (context === undefined) {
-    throw new Error('useRepository must be used within a DatabaseProvider');
+    throw new Error('useDatabase must be used within a DatabaseProvider');
   }
 
-  const { repository, isInitialized, error } = context;
-
-  if (error) {
-    throw error;
-  }
-
-  if (!isInitialized || !repository) {
-    throw new Error('Database not initialized yet');
-  }
-
-  return repository;
+  return {
+    repository: context.repository,
+    isInitialized: context.isInitialized,
+    isLoading: !context.isInitialized && !context.error,
+    error: context.error,
+  };
 }

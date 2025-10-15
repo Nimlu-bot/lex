@@ -13,5 +13,15 @@
   "[json]": {
     "editor.defaultFormatter": "biomejs.biome"
   },
-  "cSpell.words": ["FSRS"]
+  "cSpell.words": [
+    "FSRS",
+    "Lexoria",
+    "Lucide",
+    "MMKV",
+    "nativewind",
+    "Pressable",
+    "Reusables",
+    "tinybase",
+    "Zustand"
+  ]
 }

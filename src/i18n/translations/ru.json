@@ -1,4 +1,24 @@
 {
+  "decks": {
+    "card_count": "{{count}} карточка",
+    "card_count_plural": "{{count}} карточек",
+    "color": "Цвет",
+    "create_button": "Создать колоду",
+    "create_first": "Создать первую колоду",
+    "create_title": "Создать новую колоду",
+    "created": "Создано {{date}}",
+    "creating": "Создание...",
+    "deck_name": "Название колоды",
+    "description": "Описание (необязательно)",
+    "description_placeholder": "укажите описание",
+    "dialog_cancel": "Отмена",
+    "dialog_description": "Добавьте новую колоду для организации ваших карточек. Выберите название, описание и цвет.",
+    "due_count": "{{count}} к изучению",
+    "name_placeholder": "например, Японский словарь",
+    "new_deck": "Новая колода",
+    "no_decks_message": "Создайте первую колоду, чтобы начать обучение",
+    "no_decks_title": "Пока нет колод"
+  },
   "onboarding": {
     "message": "Добро пожаловать"
   },

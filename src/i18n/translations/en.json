@@ -1,4 +1,24 @@
 {
+  "decks": {
+    "card_count": "{{count}} card",
+    "card_count_plural": "{{count}} cards",
+    "color": "Color",
+    "create_button": "Create Deck",
+    "create_first": "Create Your First Deck",
+    "create_title": "Create New Deck",
+    "created": "Created {{date}}",
+    "creating": "Creating...",
+    "deck_name": "Deck Name",
+    "description": "Description (optional)",
+    "description_placeholder": "provide the description",
+    "dialog_cancel": "Cancel",
+    "dialog_description": "Add a new deck to organize your flashcards. Choose a name, description, and color.",
+    "due_count": "{{count}} due",
+    "name_placeholder": "e.g., Japanese Vocabulary",
+    "new_deck": "New Deck",
+    "no_decks_message": "Create your first deck to start learning",
+    "no_decks_title": "No decks yet"
+  },
   "onboarding": {
     "message": "Welcome"
   },
