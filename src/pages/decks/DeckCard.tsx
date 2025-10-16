@@ -1,7 +1,9 @@
+import { Badge } from 'BASE_UI/badge';
 import { Text } from 'BASE_UI/text';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import type { Deck } from '@/lib/db/schema';
+import { useCards } from './hooks/useCards';
 import { useDecks } from './hooks/useDecks';
 
 type Props = {
@@ -10,9 +12,9 @@ type Props = {
 export function DeckCard({ deck }: Props) {
   const { t } = useTranslation();
   const { handleDeckPress } = useDecks();
-  // const { getCardCount, getDueCardCount } = useCards();
-  // const cardCount = getCardCount(deck.id);
-  // const dueCount = getDueCardCount(deck.id);
+  const { getCardCount, getDueCardCount } = useCards();
+  const cardCount = getCardCount(deck.id);
+  const dueCount = getDueCardCount(deck.id);
 
   return (
     <View className="border-border border p-4">
@@ -34,7 +36,7 @@ export function DeckCard({ deck }: Props) {
         </View>
 
         <View className="flex-row items-center gap-3">
-          {/* <Badge variant="secondary">
+          <Badge variant="secondary">
             <Text className="text-xs">
               {cardCount} card{cardCount !== 1 ? 's' : ''}
             </Text>
@@ -44,7 +46,7 @@ export function DeckCard({ deck }: Props) {
             <Badge variant="default">
               <Text className="text-xs">{dueCount} due</Text>
             </Badge>
-          ) : null} */}
+          ) : null}
 
           <Text className="text-muted-foreground ml-auto text-xs">
             {t('decks.created', { date: new Date(deck.createdAt || '').toLocaleDateString() })}

@@ -16,6 +16,7 @@ This is a React Native Expo app built with **Expo Router** for file-based routin
 - **UI**: React Native Reusables (`@rn-primitives/*`) with BASE_UI alias
 - **Storage**: MMKV for persistent small data and TinyBase for structured data
 - **i18n**: react-i18next with RTL support
+- **Notifications**: react-native-toast-message for user feedback
 
 ## Critical Path Import Aliases
 

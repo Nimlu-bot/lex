@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 
 import { useDatabase } from '@/lib/db/DatabaseProvider';
@@ -49,8 +50,7 @@ export function useDecks() {
   );
 
   const handleDeckPress = useCallback((deckId: string) => {
-    console.log(`Navigate to deck: ${deckId}`);
-    // Navigate to deck detail screen
+    router.push(`/(app)/decks/${deckId}`);
   }, []);
 
   const handleDeleteDeck = useCallback(

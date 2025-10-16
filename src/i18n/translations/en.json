@@ -17,7 +17,26 @@
     "name_placeholder": "e.g., Japanese Vocabulary",
     "new_deck": "New Deck",
     "no_decks_message": "Create your first deck to start learning",
-    "no_decks_title": "No decks yet"
+    "no_decks_title": "No decks yet",
+    "card": {
+      "create_first_title": "Create Your First Card",
+      "create_first_description": "Add your first flashcard to start learning. Enter the question or term on the front, and the answer or definition on the back.",
+      "front_label": "Front (Question)",
+      "front_placeholder": "e.g., What is React?",
+      "back_label": "Back (Answer)",
+      "back_placeholder": "e.g., A JavaScript library for building user interfaces",
+      "cancel": "Cancel",
+      "create_button": "Create Card",
+      "creating": "Creating...",
+      "success_message": "Card created successfully!",
+      "error_message": "Failed to create card",
+      "error_details": "Please try again"
+    },
+    "empty_deck": {
+      "title": "No Cards Yet",
+      "description": "This deck is empty. Create your first flashcard to start learning!",
+      "create_button": "Create First Card"
+    }
   },
   "onboarding": {
     "message": "Welcome"

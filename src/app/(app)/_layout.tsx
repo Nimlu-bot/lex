@@ -2,7 +2,7 @@
 // import { BookOpen } from '@/lib/ui/icons/BookOpen';
 
 import { Icon } from 'BASE_UI/icon';
-import { Stack, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { BookOpen, PcCase, SettingsIcon } from 'lucide-react-native';
 import { View } from 'react-native';
 import { UserMenu } from '@/common/components/user-menu';
@@ -55,6 +55,12 @@ export default function TabLayout() {
             headerShown: false,
             tabBarIcon: ({ color }) => <Icon as={SettingsIcon} color={color} />,
             tabBarButtonTestID: 'settings-tab',
+          }}
+        />
+        <Tabs.Screen
+          name="decks/[id]"
+          options={{
+            href: null, // This hides it from tabs
           }}
         />
       </Tabs>

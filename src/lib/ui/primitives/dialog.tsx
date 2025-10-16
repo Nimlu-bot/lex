@@ -7,6 +7,7 @@ import * as React from 'react';
 import { Platform, Text, View, type ViewProps } from 'react-native';
 import { FadeIn, FadeOut } from 'react-native-reanimated';
 import { FullWindowOverlay as RNFullWindowOverlay } from 'react-native-screens';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
 
 const Dialog = DialogPrimitive.Root;
 
@@ -59,6 +60,9 @@ function DialogContent({
   return (
     <DialogPortal hostName={portalHost}>
       <DialogOverlay>
+        {/* MODIFIED  toast in modal render under the overlay*/}
+        <Toast />
+        {/* MODIFIED  END*/}
         <DialogPrimitive.Content
           className={cn(
             'z-50 mx-auto flex w-full max-w-[calc(100%-2rem)] flex-col gap-4 rounded-lg border border-border bg-background p-6 shadow-lg shadow-black/5 sm:max-w-lg',
