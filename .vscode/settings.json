@@ -21,6 +21,7 @@
     "nativewind",
     "Pressable",
     "Reusables",
+    "Swipeable",
     "tinybase",
     "Zustand"
   ]

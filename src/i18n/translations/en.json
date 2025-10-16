@@ -1,4 +1,10 @@
 {
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "error": "Error",
+    "databaseNotReady": "Database is not ready. Please try again."
+  },
   "decks": {
     "card_count": "{{count}} card",
     "card_count_plural": "{{count}} cards",
@@ -18,6 +24,17 @@
     "new_deck": "New Deck",
     "no_decks_message": "Create your first deck to start learning",
     "no_decks_title": "No decks yet",
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete Deck",
+      "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "deleted": "Deck Deleted",
+      "deletedMessage": "has been deleted",
+      "deleteError": "Failed to delete deck",
+      "addCard": "Add Card",
+      "importCard": "Import Cards"
+    },
     "card": {
       "create_first_title": "Create Your First Card",
       "create_first_description": "Add your first flashcard to start learning. Enter the question or term on the front, and the answer or definition on the back.",

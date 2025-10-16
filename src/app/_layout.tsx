@@ -9,6 +9,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'nativewind';
 import * as React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 import { ThemeHydrator } from '@/common/components/ThemeHydrator';
 import { DatabaseProvider } from '@/lib/db/DatabaseProvider';
@@ -22,18 +23,20 @@ export {
 export default function RootLayout() {
   const { colorScheme } = useColorScheme();
   return (
-    <ThemeHydrator>
-      <ClerkProvider tokenCache={tokenCache}>
-        <DatabaseProvider>
-          <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
-            <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-            <Routes />
-            <PortalHost />
-            <Toast />
-          </ThemeProvider>
-        </DatabaseProvider>
-      </ClerkProvider>
-    </ThemeHydrator>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeHydrator>
+        <ClerkProvider tokenCache={tokenCache}>
+          <DatabaseProvider>
+            <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
+              <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+              <Routes />
+              <PortalHost />
+              <Toast />
+            </ThemeProvider>
+          </DatabaseProvider>
+        </ClerkProvider>
+      </ThemeHydrator>
+    </GestureHandlerRootView>
   );
 }
 
