@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Swipeable } from 'react-native-gesture-handler';
 import type { Deck } from '@/lib/db/schema';
+import { DeckDialog } from './components/CreateDeckDialog';
 import { SwipeAction } from './components/SwipeAction';
 import { useDeckCardActions } from './hooks/useDeckCardActions';
 
@@ -31,10 +32,14 @@ export function SwipeableDeckCard({ deck, children }: Props) {
     handleDelete,
     handleAddCard,
     handleImportCard,
+    handleUpdateDeck,
     deleteDialogOpen,
     deckToDelete,
     confirmDelete,
     cancelDelete,
+    editDialogOpen,
+    setEditDialogOpen,
+    deckToEdit,
   } = useDeckCardActions();
 
   const renderLeftActions = () => {
@@ -100,6 +105,13 @@ export function SwipeableDeckCard({ deck, children }: Props) {
       >
         {children}
       </Swipeable>
+
+      <DeckDialog
+        deck={deckToEdit}
+        handleUpdateDeck={handleUpdateDeck}
+        onOpenChange={setEditDialogOpen}
+        open={editDialogOpen}
+      />
 
       <Dialog onOpenChange={cancelDelete} open={deleteDialogOpen}>
         <DialogContent>

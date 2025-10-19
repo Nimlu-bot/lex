@@ -12,18 +12,52 @@ export function useDeckCardActions() {
   const { repository } = useDatabase();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deckToDelete, setDeckToDelete] = useState<Deck | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [deckToEdit, setDeckToEdit] = useState<Deck | null>(null);
 
   const handleEdit = useCallback(
     async (deck: Deck) => {
-      // TODO: Navigate to edit deck screen or open edit dialog
-      Toast.show({
-        type: 'info',
-        text1: t('decks.actions.edit'),
-        text2: `Editing ${deck.name}`,
-      });
-      // Example: router.push(`/(app)/decks/${deck.id}/edit`);
+      if (!repository) {
+        Toast.show({
+          type: 'error',
+          text1: t('common.error'),
+          text2: t('common.databaseNotReady'),
+        });
+        return;
+      }
+
+      setDeckToEdit(deck);
+      setEditDialogOpen(true);
     },
-    [t]
+    [repository, t]
+  );
+
+  const handleUpdateDeck = useCallback(
+    async (id: string, name: string, description?: string, color?: string) => {
+      if (!repository) return;
+
+      try {
+        await repository.updateDeck(id, {
+          name,
+          description,
+          color,
+        });
+        Toast.show({
+          type: 'success',
+          text1: t('decks.actions.updated'),
+          text2: t('decks.actions.updatedMessage'),
+        });
+      } catch (error) {
+        console.error('Failed to update deck:', error);
+        Toast.show({
+          type: 'error',
+          text1: t('common.error'),
+          text2: t('decks.actions.updateError'),
+        });
+        throw error;
+      }
+    },
+    [repository, t]
   );
 
   const handleDelete = useCallback(
@@ -180,9 +214,13 @@ export function useDeckCardActions() {
     handleDelete,
     handleAddCard,
     handleImportCard,
+    handleUpdateDeck,
     deleteDialogOpen,
     deckToDelete,
     confirmDelete,
     cancelDelete,
+    editDialogOpen,
+    setEditDialogOpen,
+    deckToEdit,
   };
 }
