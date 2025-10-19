@@ -1,5 +1,4 @@
 import * as DocumentPicker from 'expo-document-picker';
-import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-toast-message';
@@ -14,6 +13,8 @@ export function useDeckCardActions() {
   const [deckToDelete, setDeckToDelete] = useState<Deck | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [deckToEdit, setDeckToEdit] = useState<Deck | null>(null);
+  const [addCardDialogOpen, setAddCardDialogOpen] = useState(false);
+  const [deckToAddCard, setDeckToAddCard] = useState<Deck | null>(null);
 
   const handleEdit = useCallback(
     async (deck: Deck) => {
@@ -106,15 +107,39 @@ export function useDeckCardActions() {
 
   const handleAddCard = useCallback(
     async (deck: Deck) => {
-      // Navigate to deck detail and trigger add card dialog
-      router.push(`/(app)/decks/${deck.id}` as `/decks/${string}`);
-      Toast.show({
-        type: 'info',
-        text1: t('decks.actions.addCard'),
-        text2: `Adding card to ${deck.name}`,
-      });
+      if (!repository) {
+        Toast.show({
+          type: 'error',
+          text1: t('common.error'),
+          text2: t('common.databaseNotReady'),
+        });
+        return;
+      }
+
+      setDeckToAddCard(deck);
+      setAddCardDialogOpen(true);
     },
-    [t]
+    [repository, t]
+  );
+
+  const handleCreateCard = useCallback(
+    async (front: string, back: string) => {
+      if (!repository || !deckToAddCard) return;
+
+      try {
+        await repository.createCard({
+          front,
+          back,
+          deckIds: [deckToAddCard.id],
+          difficulty: 0,
+        });
+        setAddCardDialogOpen(false);
+      } catch (error) {
+        console.error('Failed to create card:', error);
+        throw error;
+      }
+    },
+    [repository, deckToAddCard]
   );
 
   const handleImportCard = useCallback(
@@ -215,6 +240,7 @@ export function useDeckCardActions() {
     handleAddCard,
     handleImportCard,
     handleUpdateDeck,
+    handleCreateCard,
     deleteDialogOpen,
     deckToDelete,
     confirmDelete,
@@ -222,5 +248,8 @@ export function useDeckCardActions() {
     editDialogOpen,
     setEditDialogOpen,
     deckToEdit,
+    addCardDialogOpen,
+    setAddCardDialogOpen,
+    deckToAddCard,
   };
 }
