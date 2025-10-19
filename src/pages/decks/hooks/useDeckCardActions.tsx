@@ -1,9 +1,11 @@
+import * as DocumentPicker from 'expo-document-picker';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-toast-message';
 import { useDatabase } from '@/lib/db/DatabaseProvider';
 import type { Deck } from '@/lib/db/schema';
+import { parseMarkdownCards } from '@/lib/utils/cardImport';
 
 export function useDeckCardActions() {
   const { t } = useTranslation();
@@ -83,15 +85,94 @@ export function useDeckCardActions() {
 
   const handleImportCard = useCallback(
     async (deck: Deck) => {
-      // TODO: Open import card dialog or navigate to import screen
-      Toast.show({
-        type: 'info',
-        text1: t('decks.actions.importCard'),
-        text2: `Importing to ${deck.name}`,
-      });
-      // Example: open file picker or navigate to import screen
+      if (!repository) {
+        Toast.show({
+          type: 'error',
+          text1: t('common.error'),
+          text2: t('common.databaseNotReady'),
+        });
+        return;
+      }
+
+      try {
+        // Open file picker for .md files
+        const result = await DocumentPicker.getDocumentAsync({
+          type: 'text/markdown',
+          copyToCacheDirectory: true,
+          multiple: false,
+        });
+
+        if (result.canceled) {
+          return;
+        }
+
+        const file = result.assets[0];
+
+        // Validate file extension
+        if (!file.name.toLowerCase().endsWith('.md')) {
+          Toast.show({
+            type: 'error',
+            text1: t('common.error'),
+            text2: t('decks.import.invalidFileType'),
+          });
+          return;
+        }
+
+        // Read file content
+        const response = await fetch(file.uri);
+        const content = await response.text();
+
+        // Parse cards from markdown
+        const parsedCards = parseMarkdownCards(content);
+
+        if (parsedCards.length === 0) {
+          Toast.show({
+            type: 'warning',
+            text1: t('decks.import.noCards'),
+            text2: t('decks.import.noCardsMessage'),
+          });
+          return;
+        }
+
+        // Import cards to the deck
+        let importedCount = 0;
+        for (const card of parsedCards) {
+          try {
+            await repository.createCard({
+              front: card.front,
+              back: card.back,
+              deckIds: [deck.id],
+              difficulty: 0,
+            });
+            importedCount++;
+          } catch (error) {
+            console.error('Failed to import card:', error);
+          }
+        }
+
+        if (importedCount > 0) {
+          Toast.show({
+            type: 'success',
+            text1: t('decks.import.success'),
+            text2: t('decks.import.successMessage', { count: importedCount, deck: deck.name }),
+          });
+        } else {
+          Toast.show({
+            type: 'error',
+            text1: t('common.error'),
+            text2: t('decks.import.importError'),
+          });
+        }
+      } catch (error) {
+        console.error('Failed to import cards:', error);
+        Toast.show({
+          type: 'error',
+          text1: t('common.error'),
+          text2: t('decks.import.importError'),
+        });
+      }
     },
-    [t]
+    [repository, t]
   );
 
   return {

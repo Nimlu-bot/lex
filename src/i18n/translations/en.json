@@ -35,6 +35,14 @@
       "addCard": "Add Card",
       "importCard": "Import Cards"
     },
+    "import": {
+      "invalidFileType": "Please select a .md (Markdown) file",
+      "noCards": "No Cards Found",
+      "noCardsMessage": "The file doesn't contain any valid cards",
+      "success": "Cards Imported",
+      "successMessage": "{{count}} cards imported to {{deck}}",
+      "importError": "Failed to import cards. Please try again."
+    },
     "card": {
       "create_first_title": "Create Your First Card",
       "create_first_description": "Add your first flashcard to start learning. Enter the question or term on the front, and the answer or definition on the back.",

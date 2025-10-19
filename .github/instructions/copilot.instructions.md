@@ -82,9 +82,10 @@ src/app/
 
 **Essential Commands**:
 ```bash
-npm run dev          # Start development server
-npm run lint         # Biome linting/formatting
-npm run web:https    # HTTPS proxy for web (uses tools/start-https-proxy.js)
+bun run dev          # Start development server
+bun run lint         # Biome linting/formatting
+bun run web:https    # HTTPS proxy for web (uses tools/start-https-proxy.js)
+npx expo install ... # Install new dependencies
 ```
 
 **File Organization**:
