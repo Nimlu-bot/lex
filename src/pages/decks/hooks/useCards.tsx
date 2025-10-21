@@ -1,31 +1,40 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useAuth } from '@clerk/clerk-expo';
+import { useCallback, useMemo } from 'react';
+import { useTable } from 'tinybase/ui-react';
 import type { Rating } from '@/lib/db';
 import { useDatabase } from '@/lib/db/DatabaseProvider';
 import type { Card } from '@/lib/db/schema';
+import { getStore } from '@/lib/db/store';
 
 export function useCards(deckId?: string) {
   const { repository, isLoading: dbLoading } = useDatabase();
-  const [cards, setCards] = useState<Card[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { userId } = useAuth();
+  const store = getStore();
 
-  useEffect(() => {
-    if (dbLoading || !repository) {
-      setLoading(true);
-      return;
-    }
+  // Reactively subscribe to cards table changes
+  // biome-ignore lint/suspicious/noExplicitAny: TinyBase store type compatibility
+  const cardsTable = useTable('cards', store as any);
 
-    const fetchCards = async () => {
-      try {
-        const fetchedCards = await repository.getCards(deckId);
-        setCards(fetchedCards);
-      } catch (error) {
-        console.error('Failed to fetch cards:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCards();
-  }, [repository, deckId, dbLoading]);
+  // Filter and transform cards for current user and optionally by deckId
+  const cards = useMemo(() => {
+    if (!userId) return [];
+    return Object.values(cardsTable)
+      .filter((card) => {
+        if (card.userId !== userId || !card.isActive) return false;
+        if (deckId) {
+          const deckIds = JSON.parse(card.deckIds as string) as string[];
+          return deckIds.includes(deckId);
+        }
+        return true;
+      })
+      .map(
+        (card) =>
+          ({
+            ...card,
+            deckIds: JSON.parse(card.deckIds as string),
+          }) as Card
+      );
+  }, [cardsTable, userId, deckId]);
 
   // Create a new card
   const createCard = useCallback(
@@ -55,7 +64,7 @@ export function useCards(deckId?: string) {
           partOfSpeech: options?.partOfSpeech,
           tags: options?.tags,
         } as Parameters<typeof repository.createCard>[0]);
-        setCards((prev) => [...prev, newCard]);
+        // No need to update state manually - useTable will react to changes
         return newCard;
       } catch (error) {
         console.error('Failed to create card:', error);
@@ -76,7 +85,7 @@ export function useCards(deckId?: string) {
       }
       try {
         const updatedCard = await repository.reviewCard(cardId, rating);
-        setCards((prev) => prev.map((c) => (c.id === cardId ? updatedCard : c)));
+        // No need to update state manually - useTable will react to changes
         return updatedCard;
       } catch (error) {
         console.error('Failed to review card:', error);
@@ -122,7 +131,7 @@ export function useCards(deckId?: string) {
 
   return {
     cards,
-    loading,
+    loading: dbLoading,
     createCard,
     reviewCard,
     getDueCards,
