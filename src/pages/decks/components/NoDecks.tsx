@@ -2,7 +2,7 @@ import { Button } from 'BASE_UI/button';
 import { Text } from 'BASE_UI/text';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { CreateDeckDialog } from './components/CreateDeckDialog';
+import { CreateDeckDialog } from './CreateDeckDialog';
 
 type Props = {
   handleCreateDeck: (name: string, description?: string, color?: string) => Promise<unknown>;

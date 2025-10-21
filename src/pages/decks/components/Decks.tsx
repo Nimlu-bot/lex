@@ -1,8 +1,8 @@
 import { ScrollView, View } from 'react-native';
 import { LoadingScreen } from '@/common/components/LoadingScreen';
-import { CreateDeckDialog } from './components/CreateDeckDialog';
+import { useDecks } from '../hooks/useDecks';
+import { CreateDeckDialog } from './CreateDeckDialog';
 import { DeckCard } from './DeckCard';
-import { useDecks } from './hooks/useDecks';
 import { NewDeckButton } from './NewDeckButton';
 import { NoDecks } from './NoDecks';
 

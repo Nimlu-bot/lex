@@ -16,9 +16,9 @@ import { View } from 'react-native';
 import { Swipeable } from 'react-native-gesture-handler';
 import type { Deck } from '@/lib/db/schema';
 import { CreateFirstCardDialog } from '@/pages/deck-detail/components';
-import { DeckDialog } from './components/CreateDeckDialog';
-import { SwipeAction } from './components/SwipeAction';
-import { useDeckCardActions } from './hooks/useDeckCardActions';
+import { useDeckCardActions } from '../hooks/useDeckCardActions';
+import { DeckDialog } from './CreateDeckDialog';
+import { SwipeAction } from './SwipeAction';
 
 type Props = {
   deck: Deck;
@@ -97,7 +97,7 @@ export function SwipeableDeckCard({ deck, children }: Props) {
   };
 
   return (
-    <>
+    <View>
       <Swipeable
         leftThreshold={40}
         overshootLeft={false}
@@ -143,6 +143,6 @@ export function SwipeableDeckCard({ deck, children }: Props) {
         onOpenChange={setAddCardDialogOpen}
         open={addCardDialogOpen}
       />
-    </>
+    </View>
   );
 }

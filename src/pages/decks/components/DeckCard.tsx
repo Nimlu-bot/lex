@@ -3,8 +3,8 @@ import { Text } from 'BASE_UI/text';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import type { Deck } from '@/lib/db/schema';
-import { useCards } from './hooks/useCards';
-import { useDecks } from './hooks/useDecks';
+import { useCards } from '../hooks/useCards';
+import { useDecks } from '../hooks/useDecks';
 import { SwipeableDeckCard } from './SwipeableDeckCard';
 
 type Props = {
