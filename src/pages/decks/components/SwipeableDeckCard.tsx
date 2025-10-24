@@ -23,9 +23,10 @@ import { SwipeAction } from './SwipeAction';
 type Props = {
   deck: Deck;
   children: React.ReactNode;
+  onSwiping?: (isSwiping: boolean) => void;
 };
 
-export function SwipeableDeckCard({ deck, children }: Props) {
+export function SwipeableDeckCard({ deck, children, onSwiping }: Props) {
   const { t } = useTranslation();
   const swipeableRef = useRef<Swipeable>(null);
   const {
@@ -45,6 +46,17 @@ export function SwipeableDeckCard({ deck, children }: Props) {
     addCardDialogOpen,
     setAddCardDialogOpen,
   } = useDeckCardActions();
+
+  const handleSwipeBegin = () => {
+    onSwiping?.(true);
+  };
+
+  const handleSwipeEnd = () => {
+    // Keep the flag active briefly to prevent click after swipe
+    setTimeout(() => {
+      onSwiping?.(false);
+    }, 100);
+  };
 
   const renderLeftActions = () => {
     return (
@@ -100,6 +112,8 @@ export function SwipeableDeckCard({ deck, children }: Props) {
     <View>
       <Swipeable
         leftThreshold={40}
+        onSwipeableClose={handleSwipeEnd}
+        onSwipeableWillOpen={handleSwipeBegin}
         overshootLeft={false}
         overshootRight={false}
         ref={swipeableRef}

@@ -1,5 +1,6 @@
 import { Badge } from 'BASE_UI/badge';
 import { Text } from 'BASE_UI/text';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import type { Deck } from '@/lib/db/schema';
@@ -14,13 +15,20 @@ export function DeckCard({ deck }: Props) {
   const { t } = useTranslation();
   const { handleDeckPress } = useDecks();
   const { getCardCount, getDueCardCount } = useCards();
+  const [isSwiping, setIsSwiping] = useState(false);
   const cardCount = getCardCount(deck.id);
   const dueCount = getDueCardCount(deck.id);
 
+  const handlePress = () => {
+    if (!isSwiping) {
+      handleDeckPress(deck.id);
+    }
+  };
+
   return (
-    <SwipeableDeckCard deck={deck}>
+    <SwipeableDeckCard deck={deck} onSwiping={setIsSwiping}>
       <View className="border-border border p-4 bg-background">
-        <Pressable onPress={() => handleDeckPress(deck.id)}>
+        <Pressable onPress={handlePress}>
           <View className="mb-3 flex-row items-start justify-between">
             <View className="flex-1">
               <Text className="text-foreground mb-1 text-lg font-semibold">{deck.name}</Text>

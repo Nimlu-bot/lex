@@ -50,11 +50,11 @@ export function FlipCard({ card, onFlip, flipRotation }: FlipCardProps) {
               <Text className="text-3xl text-foreground text-center font-semibold">
                 {card.front}
               </Text>
-              {card.pronunciation && (
+              {card.pronunciation ? (
                 <Text className="text-lg text-muted-foreground mt-4 text-center">
                   [{card.pronunciation}]
                 </Text>
-              )}
+              ) : null}
               <Text className="text-sm text-muted-foreground mt-8">Tap to flip</Text>
             </ScrollView>
           </Animated.View>
@@ -72,14 +72,14 @@ export function FlipCard({ card, onFlip, flipRotation }: FlipCardProps) {
               <Text className="text-2xl text-foreground text-center font-semibold">
                 {card.back}
               </Text>
-              {card.context && (
+              {card.context ? (
                 <Text className="text-base text-muted-foreground mt-4 text-center italic">
                   "{card.context}"
                 </Text>
-              )}
-              {card.partOfSpeech && (
+              ) : null}
+              {card.partOfSpeech ? (
                 <Text className="text-sm text-muted-foreground mt-4">{card.partOfSpeech}</Text>
-              )}
+              ) : null}
               <Text className="text-sm text-muted-foreground mt-8">Tap to flip</Text>
             </ScrollView>
           </Animated.View>

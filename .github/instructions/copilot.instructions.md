@@ -118,6 +118,7 @@ npx expo install ... # Install new dependencies
 3. **Don't edit files in `src/lib/ui/primitives/`** - they're auto-generated
 4. **Don't use React Native's `useColorScheme`** - use NativeWind's version
 5. **Always check `isLoaded` before Clerk operations** - prevents race conditions
+6. **Don't use {var&&(...)} pattern** - use ternary operators for conditional rendering
 
 ## Integration Points
 
