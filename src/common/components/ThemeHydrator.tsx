@@ -1,5 +1,6 @@
 import { useColorScheme } from 'nativewind';
 import { type ReactNode, useEffect, useState } from 'react';
+import { Appearance } from 'react-native';
 import type { ColorSchemeType } from '@/common/types';
 import { storage } from '@/lib/storage';
 
@@ -18,7 +19,23 @@ export const ThemeHydrator = ({ children }: { children: ReactNode }) => {
     try {
       const stored = storage.getString(SELECTED_THEME) as ColorSchemeType | undefined;
       if (stored) {
-        setColorScheme(stored);
+        if (stored === 'system') {
+          // Resolve system theme to actual device theme
+          const deviceTheme = Appearance.getColorScheme() ?? 'light';
+          setColorScheme(deviceTheme);
+
+          // Listen for system theme changes
+          const subscription = Appearance.addChangeListener(({ colorScheme: newColorScheme }) => {
+            const resolvedTheme = newColorScheme ?? 'light';
+            setColorScheme(resolvedTheme);
+          });
+
+          // Store the subscription cleanup in a way that persists
+          return () => subscription.remove();
+        } else {
+          // For 'light' or 'dark', set directly
+          setColorScheme(stored);
+        }
       }
     } finally {
       setHydrated(true);

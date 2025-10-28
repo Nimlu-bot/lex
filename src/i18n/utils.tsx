@@ -39,15 +39,15 @@ export const changeLanguage = (lang: Language) => {
 };
 
 export const useSelectedLanguage = () => {
-  const [language, setLang] = useMMKVString(LOCAL);
+  const [currentLanguage, setCurrentLanguage] = useMMKVString(LOCAL);
 
   const setLanguage = useCallback(
     (lang: Language) => {
-      setLang(lang);
+      setCurrentLanguage(lang);
       if (lang !== undefined) changeLanguage(lang as Language);
     },
-    [setLang]
+    [setCurrentLanguage]
   );
 
-  return { language: language as Language, setLanguage };
+  return { currentLanguage: currentLanguage as Language, setLanguage };
 };
