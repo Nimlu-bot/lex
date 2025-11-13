@@ -11,16 +11,12 @@ export async function createPersister(store: Store, userId: string) {
 
   if (Platform.OS === 'web') {
     // Web: Use IndexedDB persister
-    const { createIndexedDbPersister } = await import(
-      'tinybase/persisters/persister-indexed-db'
-    );
+    const { createIndexedDbPersister } = await import('tinybase/persisters/persister-indexed-db');
     return createIndexedDbPersister(store, databaseName);
   }
 
   // Native: Use Expo SQLite persister
-  const { createExpoSqlitePersister } = await import(
-    'tinybase/persisters/persister-expo-sqlite'
-  );
+  const { createExpoSqlitePersister } = await import('tinybase/persisters/persister-expo-sqlite');
   const { openDatabaseAsync } = await import('expo-sqlite');
 
   const db = await openDatabaseAsync(databaseName);
@@ -45,7 +41,9 @@ export async function initializePersistence(store: Store, userId: string) {
 /**
  * Stop persistence and clean up
  */
-export async function stopPersistence(persister: Awaited<ReturnType<typeof createPersister>>): Promise<void> {
+export async function stopPersistence(
+  persister: Awaited<ReturnType<typeof createPersister>>
+): Promise<void> {
   await persister.stopAutoSave();
   await persister.destroy();
 }

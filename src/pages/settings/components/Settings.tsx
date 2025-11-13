@@ -1,6 +1,6 @@
 import { Icon } from 'BASE_UI/icon';
 import { useAuth } from '@clerk/clerk-expo';
-import { Github, Share } from 'lucide-react-native';
+import { Github, Globe, GlobeLock, LogOutIcon, Share } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 import { Item } from './Item';
 import { ItemsContainer } from './ItemsContainer';
@@ -33,15 +33,15 @@ export function Settings() {
           </ItemsContainer>
 
           <ItemsContainer title="settings.links">
-            <Item onPress={() => {}} text="settings.privacy" />
-            <Item onPress={() => {}} text="settings.terms" />
+            <Item icon={<Icon as={GlobeLock} />} onPress={() => {}} text="settings.privacy" />
+            <Item icon={<Icon as={Globe} />} onPress={() => {}} text="settings.terms" />
             <Item icon={<Icon as={Github} />} onPress={() => {}} text="settings.github" />
             {/* <Item icon={<Website color={iconColor} />} onPress={() => {}} text="settings.website" /> */}
           </ItemsContainer>
 
           <View className="my-8">
             <ItemsContainer>
-              <Item onPress={signOut} text="settings.logout" />
+              <Item icon={<Icon as={LogOutIcon} />} onPress={signOut} text="settings.logout" />
             </ItemsContainer>
           </View>
         </View>

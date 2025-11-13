@@ -3,8 +3,7 @@
 
 import { Icon } from 'BASE_UI/icon';
 import { Tabs } from 'expo-router';
-import { BookOpen, PcCase, SettingsIcon } from 'lucide-react-native';
-
+import { BookOpen, GalleryVerticalEnd, PcCase, SettingsIcon } from 'lucide-react-native';
 
 export default function TabLayout() {
   //   const hideSplash = useCallback(async () => {
@@ -22,6 +21,15 @@ export default function TabLayout() {
             headerShown: false,
             tabBarIcon: ({ color }) => <Icon as={BookOpen} color={color} />,
             tabBarButtonTestID: 'decks-tab',
+          }}
+        />
+        <Tabs.Screen
+          name="cards"
+          options={{
+            title: 'Cards',
+            headerShown: false,
+            tabBarIcon: ({ color }) => <Icon as={GalleryVerticalEnd} color={color} />,
+            tabBarButtonTestID: 'cards-tab',
           }}
         />
         <Tabs.Screen

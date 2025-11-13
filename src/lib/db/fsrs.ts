@@ -1,11 +1,5 @@
-import {
-  createEmptyCard,
-  FSRS,
-  type Card as FSRSCard,
-  Rating,
-  type RecordLog,
-} from "ts-fsrs";
-import type { Card } from "./schema";
+import { createEmptyCard, FSRS, type Card as FSRSCard, Rating, type RecordLog } from 'ts-fsrs';
+import type { Card } from './schema';
 
 /**
  * Initialize FSRS scheduler with default parameters
@@ -46,7 +40,7 @@ export function fromFSRSCard(fsrsCard: FSRSCard): Partial<Card> {
     reps: fsrsCard.reps,
     lapses: fsrsCard.lapses,
     state: fsrsCard.state,
-    last_review: fsrsCard.last_review?.toISOString() || "",
+    last_review: fsrsCard.last_review?.toISOString() || '',
   };
 }
 

@@ -10,11 +10,11 @@ export function useDecks() {
   const { repository, isLoading: dbLoading } = useDatabase();
   const { userId } = useAuth();
   const store = getStore();
-  
+
   // Reactively subscribe to decks table changes
   // biome-ignore lint/suspicious/noExplicitAny: TinyBase store type compatibility
   const decksTable = useTable('decks', store as any);
-  
+
   // Filter and transform decks for current user
   const decks = useMemo(() => {
     if (!userId) return [];

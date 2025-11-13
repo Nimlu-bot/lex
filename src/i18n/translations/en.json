@@ -5,8 +5,43 @@
     "error": "Error",
     "databaseNotReady": "Database is not ready. Please try again."
   },
+  "cards": {
+    "title": "Cards",
+    "detail": {
+      "title": "Card Details"
+    },
+    "front": "Front",
+    "back": "Back",
+    "context": "Context",
+    "pronunciation": "Pronunciation",
+    "partOfSpeech": "Part of Speech",
+    "decks": "Decks",
+    "created": "Created {{date}}",
+    "metadata": "Metadata",
+    "updated": "Updated",
+    "lastReview": "Last Review",
+    "notFound": "Card not found",
+    "fsrs": {
+      "title": "Learning Progress",
+      "due": "Due Date",
+      "dueNow": "Due Now",
+      "reviews": "Reviews",
+      "lapses": "Lapses",
+      "difficulty": "Difficulty",
+      "stability": "Stability"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete Card",
+      "deleteConfirm": "Are you sure you want to delete \"{{front}}\"? This action cannot be undone."
+    },
+    "noCards": {
+      "title": "No Cards Yet",
+      "description": "Create cards in your decks to see them here."
+    }
+  },
   "decks": {
-    "card_count": "{{count}} card",
     "card_count_plural": "{{count}} cards",
     "color": "Color",
     "create_button": "Create Deck",
