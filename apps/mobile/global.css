@@ -1,0 +1,77 @@
+/** biome-ignore-all lint/suspicious/noUnknownAtRules: <explanation> */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fbfaf9;
+    --foreground: #3b342b;
+    --card: #f7f5f3;
+    --card-foreground: #352f27;
+    --popover: #fbfaf9;
+    --popover-foreground: #3b342b;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --secondary: #e3e1dd;
+    --secondary-foreground: #3b342b;
+    --muted: #edebe9;
+    --muted-foreground: #78746d;
+    --accent: #dddad5;
+    --accent-foreground: #3b342b;
+    --destructive: #df2020;
+    --destructive-foreground: #ffffff;
+    --border: #d1cec7;
+    --input: #e8e6e3;
+    --ring: #3b82f6;
+    --radius: 0.625rem;
+    --chart-1: #d97126;
+    --chart-2: #339999;
+    --chart-3: #7d5eba;
+    --chart-4: #ccb333;
+    --chart-5: #cc3399;
+    --sidebar: #e9e7e2;
+    --sidebar-foreground: #494136;
+    --sidebar-primary: #3b82f6;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #d1cec7;
+    --sidebar-accent-foreground: #494136;
+    --sidebar-border: #c6c1b9;
+    --sidebar-ring: #3b82f6;
+  }
+
+  .dark:root {
+    --background: #1d1a16;
+    --foreground: #e0dbd1;
+    --card: #231f1a;
+    --card-foreground: #ebe7e0;
+    --popover: #1d1a16;
+    --popover-foreground: #e0dbd1;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --secondary: #464139;
+    --secondary-foreground: #e0dbd1;
+    --muted: #322f29;
+    --muted-foreground: #9e9b94;
+    --accent: #38342e;
+    --accent-foreground: #e0dbd1;
+    --destructive: #d74242;
+    --destructive-foreground: #ffffff;
+    --border: #544e45;
+    --input: #3e3932;
+    --ring: #3b82f6;
+    --chart-1: #d68f5c;
+    --chart-2: #4db3b3;
+    --chart-3: #9d8bc1;
+    --chart-4: #ccbb66;
+    --chart-5: #cc66aa;
+    --sidebar: #171511;
+    --sidebar-foreground: #ebe7e0;
+    --sidebar-primary: #3b82f6;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #2a2722;
+    --sidebar-accent-foreground: #ebe7e0;
+    --sidebar-border: #464139;
+    --sidebar-ring: #3b82f6;
+  }
+}
