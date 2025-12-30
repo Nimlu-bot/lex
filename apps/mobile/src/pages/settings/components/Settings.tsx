@@ -63,7 +63,7 @@ export function Settings() {
 						<ItemsContainer>
 							<Item
 								icon={<Icon as={LogOutIcon} />}
-								onPress={signOut}
+								onPress={() => signOut()}
 								text="settings.logout"
 							/>
 						</ItemsContainer>
